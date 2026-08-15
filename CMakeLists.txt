@@ -4,5 +4,5 @@ project(cpp)
 set(CMAKE_CXX_STANDARD 26)
 
 add_executable(cpp
-        codes/chapter_1/value_display.cpp
+        codes/chapter_1/initialization.cpp
 )
