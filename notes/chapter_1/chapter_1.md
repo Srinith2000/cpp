@@ -1,8 +1,6 @@
 # Chapter 1 — C++ Basics
 
-**Resource:** [LearnCpp.com](https://www.learncpp.com/)
-**IDE:** CLion
-**Language Standard:** C++23
+
 
 ---
 
