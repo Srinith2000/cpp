@@ -1,182 +1,656 @@
-## Statements
-- - - 
-A computer program is a sequence of instructions that tells a computer what to do. A statement is a type of instruction that causes the program to perform some action.
+# Chapter 1 — C++ Basics
 
-Most(but not all) statements in c++ end with a semicolon.
-
-There are many different kinds of statements in C++:
-
-    - Declaration statements
-    - Jump statements
-    - Expression statements
-    - Compound statements
-    - Selection statements (conditionals)
-    - Iteration statements (loops)
-    - Try blocks
-
-In C++ set/collection of instructions is called a function. A function gets executed sequentially (from top to bottom).
-
-**Rule** - 
-
-Every program has a special function called **main**
-
-When the program is run, every statement inside the main function is executed in sequential order.
-
-Program typically terminates after the last statement inside the main function has been executed.
-
-Functions are written to perform a specific job or some useful action. For example a function named max is used to find the maximum value from a give set of values.
+**Resource:** [LearnCpp.com](https://www.learncpp.com/)
+**IDE:** CLion
+**Language Standard:** C++23
 
 ---
 
-## Comments
+## 1.1 Statements and the Structure of a Program
+
+A statement is an instruction that tells the computer to perform an action.
+
+Most C++ statements end with a semicolon (`;`).
+
+Example:
+
+```cpp
+int age = 19;
+std::cout << age;
+```
+
+### Basic structure of a C++ program
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hello World!\n";
+
+    return 0;
+}
+```
+
+Explanation:
+
+- `#include <iostream>`: Includes the input/output library.
+- `int main()`: Defines the main function.
+- `{ }`: Defines a block of code.
+- `std::cout`: Displays output.
+- `return 0`: Indicates successful program termination.
+
+### Important concepts
+
+**Statement:** An instruction that performs an action.
+
+**Expression:** A combination of variables, operators and values that produces a result.
+
+**Function:** A reusable block of code that performs a task.
+
+**Block:** A group of statements enclosed within curly braces.
 
 ---
 
-Comments should be used for three things. First for a given library or program or function, comments are best used to describe what the library,program or a function does. These are typically placed at the top of the file or library, or immediately preceding the function. For example:
+## 1.2 Comments
 
-    // This program calculates the student's final grade based on their test and homework scores.
+Comments are notes written inside source code.
 
-    // This function uses Newton's method to approximate the root of a given equation.
+They are ignored by the compiler and help programmers understand the code.
 
-    // The following lines generate a random item based on rarity, level, and a weight factor.
+### Single-line comments
 
-All of these comments give the reader a good idea of what the library, program, or function is trying to accomplish without having to look at the actual code. This is important when working as part of a team, where not everybody will be familiar with all of the code.
+Use `//`.
 
-Within a library, program or function describes above comments can be used to describe how the code is going to accomplish its goal.
+```cpp
+// This is a single-line comment
 
-    /* To calculate the final grade, we sum all the weighted midterm and homework scores
-    and then divide by the number of scores to assign a percentage, which is
-    used to calculate a letter grade. */
+int age = 19;
+```
 
-Comments should be used to describe why the code is doing something. A bad statement comment explains what the code is doing.
+### Multi-line comments
 
-Bad comment:
+Use `/* */`.
 
-    // Set sight range to 0
-    sight = 0;
+```cpp
+/*
+This is a multi-line comment.
+It can span multiple lines.
+*/
 
-Good comment:
+int age = 19;
+```
 
-    // The player just drank a potion of blindness and can not see anything
-    sight = 0;
+### Best practices
 
-Finally, comments should be written in a way that makes sense to someone who has no idea what the code does. 
-
----
-
-## Introduction to objects and variables
-- - -
-A program can acquire data in many ways, from a file or database, over a network or from the user.
-
-In programming a single piece of data is called a value.
-
-- Number (no quotes)
-- Characters (single quotes)
-- Text (double quotes)
-
-Values which are directly places into the source code are called **literals**.
-
-In C++ direct memory access is discouraged. Instead we access memory indirectly through an object. An object represents a region of storage that can hold a value.
-
-We name our objects using an identifier. An object with a name is called a **variable**.
-
-An object is used to store value in memory. A variable is an object that has a name (identifier).
-
-In order to use a variable in our program, we need to tell the compiler that we want one. The most common way to do this is by use of a special kind of declaration called a definition.
-
-Here’s an example of defining a variable named x:
-
-    int x; // define a variable named x (of type int)
-
-At the compile time when we encounter this statement, the complier make a note to itself that we want a variable named x and its datatype is int and in the future whenever we use the identifier x the compiler will know that we are referring to this variable.
-
-At the run time each object is given a storage location(RAM or a CPU register) that it can use to store values. The process of reserving storage for an objects use is called allocation.
-
-- - -
-
-## Data types
+- Explain why something is done.
+- Avoid unnecessary comments.
+- Keep comments updated.
+- Write readable code.
 
 ---
 
-A datatype determines what kind of value the object will store.
+## 1.3 Introduction to Objects and Variables
 
-For example an integer is a number that can be written without a fractional component.
+An object is a region of memory that can store information.
 
-The data type of an object must be known at complie time so the compiler knows how much memory that object requires.
+A variable is a named object.
 
-- - - 
+Example:
 
-## Variable assignment and initialization
-- - -
+```cpp
+int age = 19;
+```
 
-After a variable has been defined, you can give it a  value using the = operator. This process is called **assignment** and the = operator is called the **assignement operator**.
+Here:
 
-    int width; // define an integer variable named width
-    width = 5; // assignment of value 5 into variable width
+- `int` is the data type.
+- `age` is the variable name.
+- `19` is the initial value.
 
-    // variable width now has value 5
+### Declaring a variable
 
-One dowside of assignment is that assigning a avlue to a just-defined object requires two statements; one to define the variable,and another to assign the value.
+```cpp
+int age;
+```
 
-These two steps can be combined. When an object is created we can just provide an initial value for the object. This process is called **Initialization**.
+This introduces a variable named `age`.
 
-    #include <iostream>
+### Initializing a variable
 
-    int main()
+```cpp
+int age = 19;
+```
+
+This creates the variable and gives it an initial value.
+
+### Assigning a variable
+
+```cpp
+int age = 19;
+
+age = 20;
+```
+
+The value of `age` changes from 19 to 20.
+
+### Naming variables
+
+Rules:
+
+1. Variable names can contain letters, digits and underscores.
+2. They cannot begin with a digit.
+3. Spaces are not allowed.
+4. C++ keywords cannot be used.
+5. Names are case-sensitive.
+
+Valid:
+
+```cpp
+int playerHealth;
+int player_health;
+int age2;
+```
+
+Invalid:
+
+```cpp
+// int 2age;
+// int player health;
+// int return;
+```
+
+### Naming conventions
+
+Use descriptive names.
+
+Bad:
+
+```cpp
+int x = 100;
+```
+
+Better:
+
+```cpp
+int playerHealth = 100;
+```
+
+---
+
+## 1.4 Variable Assignment and Initialization
+
+Initialization and assignment are different operations.
+
+### 1. Copy initialization
+
+```cpp
+int x = 10;
+```
+
+### 2. Direct initialization
+
+```cpp
+int x(10);
+```
+
+### 3. Direct list initialization
+
+```cpp
+int x{10};
+```
+
+### 4. Copy list initialization
+
+```cpp
+int x = {10};
+```
+
+### Why use braces?
+
+List initialization prevents certain narrowing conversions.
+
+Example:
+
+```cpp
+int x{4.5}; // Compilation error
+```
+
+A floating-point value cannot be safely narrowed to an integer through list initialization.
+
+### Assignment
+
+```cpp
+int x = 10;
+
+x = 20;
+```
+
+The first line initializes the variable.
+
+The second line changes its value.
+
+### Multiple variables
+
+```cpp
+int a = 10;
+int b = 20;
+
+a = b;
+```
+
+Now:
+
+- `a = 20`
+- `b = 20`
+
+The value of `b` is copied into `a`. They remain separate variables.
+
+---
+
+## 1.5 Introduction to iostream: cout, cin and endl
+
+The `<iostream>` library provides input/output functionality.
+
+### Output using std::cout
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hello World!\n";
+
+    return 0;
+}
+```
+
+`std::cout` displays output in the console.
+
+The `<<` operator is called the stream insertion operator.
+
+### Printing multiple values
+
+```cpp
+int age = 19;
+
+std::cout << "My age is " << age << '\n';
+```
+
+### Input using std::cin
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    int age{};
+
+    std::cout << "Enter your age: ";
+    std::cin >> age;
+
+    std::cout << "Your age is " << age << '\n';
+
+    return 0;
+}
+```
+
+`std::cin` receives input from the user.
+
+The `>>` operator is called the stream extraction operator.
+
+### Taking multiple inputs
+
+```cpp
+int a{};
+int b{};
+
+std::cin >> a >> b;
+```
+
+### std::endl vs '\n'
+
+Both move the cursor to the next line.
+
+```cpp
+std::cout << "Hello\n";
+std::cout << "World" << std::endl;
+```
+
+Difference:
+
+- `'\n'` inserts a newline.
+- `std::endl` inserts a newline and flushes the output buffer.
+
+**Best practice:** Prefer `'\n'` unless you specifically need to flush the output buffer.
+
+---
+
+## 1.6 Uninitialized Variables and Undefined Behavior
+
+An uninitialized variable is a variable that has not been given an initial value.
+
+Example:
+
+```cpp
+int age;
+
+std::cout << age;
+```
+
+Reading an uninitialized ordinary local variable like this results in undefined behavior.
+
+### What is undefined behavior?
+
+Undefined behavior means the C++ standard imposes no requirements on what happens.
+
+The program might:
+
+- Display an unexpected value.
+- Appear to work.
+- Crash.
+- Produce different results on different runs.
+
+### Always initialize variables
+
+```cpp
+int age{};
+double salary{};
+bool isAlive{};
+```
+
+These variables are value-initialized.
+
+Their initial values are:
+
+- `age = 0`
+- `salary = 0.0`
+- `isAlive = false`
+
+**Best practice:** Initialize variables when they are declared.
+
+---
+
+## 1.7 Keywords and Identifiers
+
+### Keywords
+
+Keywords are reserved words with predefined meanings in C++.
+
+Examples:
+
+```cpp
+int
+return
+if
+else
+while
+for
+class
+public
+private
+void
+```
+
+These cannot be used as variable or function names.
+
+### Identifiers
+
+Identifiers are names created by programmers.
+
+Examples:
+
+```cpp
+int playerHealth;
+int score;
+int totalMarks;
+```
+
+### Case sensitivity
+
+C++ is case-sensitive.
+
+```cpp
+int age = 19;
+int Age = 20;
+```
+
+`age` and `Age` are two different identifiers.
+
+---
+
+## 1.8 Whitespace and Basic Formatting
+
+Whitespace includes:
+
+- Spaces.
+- Tabs.
+- Newlines.
+
+C++ generally ignores unnecessary whitespace.
+
+These statements are equivalent:
+
+```cpp
+int age = 19;
+```
+
+```cpp
+int
+age
+=
+19
+;
+```
+
+However, proper formatting improves readability.
+
+### Recommended formatting
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    int age{19};
+
+    if (age >= 18)
     {
-        int width { 5 };    // define variable width and initialize with initial value 5
-        std::cout << width; // prints 5
-
-        return 0;
-    }
-There are different forms of initializations
--
-- **Default-initialization**
-    - When no initializer is provided this is called default initialization. It leaves the variable with an intermediate value, sometimes called a "garbage value".
-
-          int a;
-
-- **Copy-initialization**
-    - When an initial value is provided after an equals sign, this is called copy-initialization.
-
-          int a = 5;
-
-- **Direct-initialization**
-    - When an initial value is provided inside parenthesis, this is called direct-initialization
-
-          int a (5);
-
-- **List-initialization**
-
-    - This is the modern way of initializing objects, by using curly braces.
-
-          int a {5};
-
-    - list initialization disallows narrowing conversions for example -
-
-
-    int main()
-    { 
-      // An integer can only hold non-fractional values.
-      // Initializing an int with fractional value 4.5 requires the compiler to convert 4.5 to a value an int can hold.
-      // Such a conversion is a narrowing conversion, since the fractional part of the value will be lost.
-
-      int w1 { 4.5 }; // compile error: list-init does not allow narrowing conversion
-
-      int w2 = 4.5;   // compiles: w2 copy-initialized to value 4
-      int w3 (4.5);   // compiles: w3 direct-initialized to value 4
-
-      return 0;
+        std::cout << "Adult\n";
     }
 
-- **Value-initialization and zero-initialization**
+    return 0;
+}
+```
 
-      int a {};
+### Indentation
 
-- List initialization is generally preferred over other initializations because it works in most cases, it disallows narrowing conversions, and it supports initialization with a list of values.
+Common conventions:
+
+- Use 4 spaces per indentation level.
+- Keep indentation consistent.
+- Separate logical sections.
+- Avoid unnecessarily long lines.
+
+---
+
+## 1.9 Introduction to Literals and Operators
+
+### Literals
+
+A literal is a fixed value written directly in source code.
+
+Examples:
+
+```cpp
+10
+3.14
+'A'
+"Hello"
+true
+```
+
+Types of literals:
+
+| Literal | Example |
+|---|---|
+| Integer | `100` |
+| Floating-point | `3.14` |
+| Character | `'A'` |
+| String | `"Hello"` |
+| Boolean | `true` |
+
+### Operators
+
+Operators perform operations on values.
+
+#### Arithmetic operators
+
+| Operator | Meaning | Example |
+|---|---|---|
+| `+` | Addition | `a + b` |
+| `-` | Subtraction | `a - b` |
+| `*` | Multiplication | `a * b` |
+| `/` | Division | `a / b` |
+| `%` | Remainder | `a % b` |
+
+Example:
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    int a = 10;
+    int b = 3;
+
+    std::cout << a + b << '\n'; // 13
+    std::cout << a - b << '\n'; // 7
+    std::cout << a * b << '\n'; // 30
+    std::cout << a / b << '\n'; // 3
+    std::cout << a % b << '\n'; // 1
+
+    return 0;
+}
+```
+
+### Important: Integer division
+
+When both operands are integers, division produces an integer result.
+
+```cpp
+int result = 5 / 2;
+```
+
+Result:
+
+```text
+2
+```
+
+The decimal portion is discarded.
+
+To get a floating-point result:
+
+```cpp
+double result = 5.0 / 2;
+```
+
+Result:
+
+```text
+2.5
+```
+
+---
+
+## 1.10 Introduction to Expressions
+
+An expression is a combination of values, variables, operators or function calls that produces a value or identifies an object or function.
+
+Example:
+
+```cpp
+int result = 10 + 20;
+```
+
+`10 + 20` is an expression.
+
+### Expression examples
+
+```cpp
+5 + 3
+age * 2
+x / y
+```
+
+### Operator precedence
+
+Operator precedence determines how operators are grouped.
+
+Example:
+
+```cpp
+int result = 2 + 3 * 4;
+```
+
+Multiplication has higher precedence than addition.
+
+Therefore:
+
+```text
+2 + 12 = 14
+```
+
+Using parentheses:
+
+```cpp
+int result = (2 + 3) * 4;
+```
+
+Result:
+
+```text
+20
+```
+
+**Best practice:** Use parentheses when they make complicated expressions easier to understand.
+
+---
+
+## 1.11 Developing Your First Program
+
+Let's create a basic calculator.
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    int a{};
+    int b{};
+
+    std::cout << "Enter two numbers: ";
+    std::cin >> a >> b;
+
+    std::cout << "Addition: " << a + b << '\n';
+    std::cout << "Subtraction: " << a - b << '\n';
+    std::cout << "Multiplication: " << a * b << '\n';
+
+    return 0;
+}
+```
+
+### Concepts used
+
+- Header inclusion.
+- Main function.
+- Variable declaration.
+- Initialization.
+- User input.
+- Console output.
+- Arithmetic operators.
+- Expressions.
 
 
-**Instantiation**
-- 
-It means that a variable has been created and initialized. An instantiation object is sometimes called an instance 
-      
+---
