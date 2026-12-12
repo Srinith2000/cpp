@@ -2,6 +2,8 @@
 
 # Chapter 6 — Operators
 
+---
+
 ## 6.1 Operator Precedence and Associativity
 
 An **operator** performs an operation on one or more operands.
