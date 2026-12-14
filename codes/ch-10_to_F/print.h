@@ -1,8 +1,14 @@
-//
-// Created by Srinith on 14-12-2026.
-//
+#ifndef PRINT_H
+#define PRINT_H
 
-#ifndef CPP_PRINT_H
-#define CPP_PRINT_H
+#include <string_view>
 
-#endif //CPP_PRINT_H
+void printStat(std::string_view label, int value);
+
+void printStat(std::string_view label, long long value);
+
+void printStat(std::string_view label, double value, int decimals = 2);
+
+void printStat(std::string_view label, bool value) = delete;
+
+#endif
